@@ -1,8 +1,12 @@
+import sys
+
 import pygame
-from constants import *
-from player import Player
+
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from constants import *
+from player import Player
+
 
 def main():
     print("Starting Asteroids!")
@@ -34,6 +38,11 @@ def main():
 
         screen.fill("black")
         updatable.update(dt)
+
+        for a in asteroids:
+            if a.collide(player):
+                print("Game over!")
+                sys.exit()
 
         for d in drawable:
             d.draw(screen)
